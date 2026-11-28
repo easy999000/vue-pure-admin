@@ -148,9 +148,9 @@ onMounted(() => {
                 type="primary"
                 :size="size"
                 :icon="useRenderIcon(EditPen)"
-                @click="openDialog('修改', row)"
+                @click="openDialog('详情', row)"
               >
-                审核
+                详情
               </el-button>
             </template>
           </pure-table>

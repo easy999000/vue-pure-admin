@@ -160,23 +160,7 @@ export function useHook() {
       closeOnClickModal: false,
       contentRenderer: () => h(editForm, { ref: formRef, formInline: null }),
       beforeSure: (done, { options }) => {
-        const curData = options.props.formInline as LaborInfoParam;
-        function chores(res2: any) {
-          if (res2.Code !== 0) {
-            message(`操作失败，${res2.Message}`, { type: "error" });
-            return;
-          }
-          message(`您${title}了任务名称为${curData.Title}的这条数据`, {
-            type: "success"
-          });
-          done(); // 关闭弹框
-          onSearch(); // 刷新表格数据
-        }
-        // 表单规则校验通过  ///////LaborChangeApprove
-        api.api.post_Labor_LaborChangeApprove(toRaw(curData)).then(res => {
-          // 实际开发先调用修改接口，再进行下面操作
-          chores(res);
-        });
+        done(); // 关闭弹框
       }
     });
   }
