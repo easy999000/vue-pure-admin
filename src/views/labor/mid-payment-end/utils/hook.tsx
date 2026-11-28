@@ -94,7 +94,7 @@ export function useHook() {
   });
   async function onSearch() {
     loading.value = true;
-    ///GetLaborPayApprove
+    ///
     const { Code, Data } = await api.api.get_Labor_GetLaborPayEndPage({
       PageSize: pagination.pageSize,
       PageNumber: pagination.currentPage,

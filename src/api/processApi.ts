@@ -933,7 +933,7 @@ export interface LaboraPayInfo {
   ApprovalRecordList?: ApprovalRecords[] | null;
   Items?: LaboraPayItem[] | null;
   TotalQuantity?: LaboraPayItem[] | null;
-  /** @format int32 */
+  /** @format double */
   TotalReviewQuantity?: number;
   /** @format double */
   TotalReviewAmount?: number;
@@ -980,7 +980,7 @@ export interface LaboraPayItem {
   Id?: number;
   /** @format int32 */
   AccountID?: number;
-  /** @format int32 */
+  /** @format double */
   ApplicationQuantity?: number;
   /** @format int32 */
   LaboraInfoId?: number;
@@ -995,7 +995,7 @@ export interface LaboraPayItem {
   PreviousQuantity?: number;
   /** @format int32 */
   ProjectID?: number;
-  /** @format int32 */
+  /** @format double */
   ReviewQuantity?: number;
   /** @format double */
   UnitPrice?: number;
@@ -1004,7 +1004,7 @@ export interface LaboraPayItem {
   /** @format double */
   Quantity?: number;
   MaterialUnit?: string | null;
-  /** @format int32 */
+  /** @format double */
   CumulativeQuantity?: number;
   /** @format double */
   TotalCumulativeAmount?: number;
@@ -1569,9 +1569,6 @@ export interface Materialinfo {
   JobMaterialActualQuantity?: number;
   /** @format int64 */
   ProjectItemMaterialID?: number;
-  /** @format double */
-  Materialprice?: number | null;
-  HasPrice?: boolean;
 }
 
 export interface MaterialinfoPageResult {
@@ -6420,15 +6417,15 @@ export class Api<
      * No description
      *
      * @tags Labor
-     * @name PostLaborLaborPayApproval
-     * @request POST:/api/Labor/LaborPayApproval
+     * @name PostLaborLaborPayApply
+     * @request POST:/api/Labor/LaborPayApply
      */
-    post_Labor_LaborPayApproval: (
+    post_Labor_LaborPayApply: (
       data: LaborPayParam,
       params: RequestParams = {},
     ) =>
       this.request<LaborinfoResult, any>({
-        path: `/api/Labor/LaborPayApproval`,
+        path: `/api/Labor/LaborPayApply`,
         method: "POST",
         body: data,
         type: ContentType.Json,

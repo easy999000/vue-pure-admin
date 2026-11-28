@@ -174,7 +174,7 @@ export function useHook() {
           onSearch(); // 刷新表格数据
         }
         // 表单规则校验通过  ///////LaborPayApproval
-        api.api.post_Labor_LaborPayApproval(toRaw(curData)).then(res => {
+        api.api.post_Labor_LaborPayApply(toRaw(curData)).then(res => {
           // 实际开发先调用修改接口，再进行下面操作
           chores(res);
         });
