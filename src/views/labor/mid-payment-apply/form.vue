@@ -32,16 +32,16 @@ const newFormInline = ref(props.formInline);
 const loading = ref(true);
 
 const loadData = async () => {
-  if (newFormInline?.value?.ID) {
+  if (newFormInline?.value?.Id) {
     loading.value = true;
     try {
       // 假设 getTableData 是你的 API 请求函数 GetLaborFullByID
       const res = await api.api.get_Labor_GetLaborFullByID({
-        ID: Number(newFormInline?.value?.ID)
+        ID: Number(newFormInline?.value?.Id)
       });
       Object.assign(newFormInline.value, res.Data);
       newFormInline.value.Items.forEach(item => {
-        item.LaboraItemId = item.ID;
+        item.LaboraItemId = item.Id;
         console.log("item.LaboraInfoId", item);
       });
     } catch (error) {

@@ -32,12 +32,13 @@ const newFormInline = ref(props.formInline);
 const loading = ref(true);
 
 const loadData = async () => {
-  if (newFormInline?.value?.ID) {
+  console.log("newFormInline?.value ", newFormInline?.value);
+  if (newFormInline?.value?.Id) {
     loading.value = true;
     try {
       // 假设 getTableData 是你的 API 请求函数 GetLaborPay
       const res = await api.api.get_Labor_GetLaborPay({
-        ID: Number(newFormInline?.value?.ID)
+        ID: Number(newFormInline?.value?.Id)
       });
       Object.assign(newFormInline.value, res.Data);
     } catch (error) {
