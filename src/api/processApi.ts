@@ -888,20 +888,6 @@ export interface LaborInfoParam {
   WinAccountID?: number | null;
 }
 
-export interface LaborPayParam {
-  /** @format int32 */
-  ID?: number;
-  /** @format double */
-  PayAmount?: number;
-  /** @format int32 */
-  AccountID?: number;
-  ProjectIDList?: number[] | null;
-  /** @format int32 */
-  Status?: number | null;
-  StatusList?: number[] | null;
-  Items?: LaboraPayItem[] | null;
-}
-
 export interface LaboraPayInfo {
   /** @format int32 */
   Id?: number;
@@ -997,6 +983,8 @@ export interface LaboraPayItem {
   ProjectID?: number;
   /** @format double */
   ReviewQuantity?: number;
+  /** @format int64 */
+  ProjectItemID?: number;
   /** @format double */
   UnitPrice?: number;
   JobCode?: string | null;
@@ -6421,7 +6409,7 @@ export class Api<
      * @request POST:/api/Labor/LaborPayApply
      */
     post_Labor_LaborPayApply: (
-      data: LaborPayParam,
+      data: LaboraPayInfo,
       params: RequestParams = {},
     ) =>
       this.request<LaborinfoResult, any>({

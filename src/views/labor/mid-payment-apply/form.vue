@@ -32,6 +32,7 @@ const newFormInline = ref(props.formInline);
 const loading = ref(true);
 
 const loadData = async () => {
+  console.log("newFormInline?.value ", newFormInline?.value);
   if (newFormInline?.value?.Id) {
     loading.value = true;
     try {
