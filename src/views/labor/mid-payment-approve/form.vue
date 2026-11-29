@@ -1,7 +1,13 @@
 <script setup lang="tsx">
 import { ref, h } from "vue";
 import { FormProps } from "./utils/types";
-import { ElInput, ElMessage, ElUpload, ElButton } from "element-plus";
+import {
+  ElInput,
+  ElInputNumber,
+  ElMessage,
+  ElUpload,
+  ElButton
+} from "element-plus";
 import {
   type PlusColumn,
   type FieldValues,
@@ -210,15 +216,21 @@ const subTableColumns: TableColumnList = [
   },
   {
     label: "本期上报",
-    prop: "ApplicationQuantity",
+    prop: "ApplicationQuantity"
+  },
+  {
+    label: "本期审核",
+    prop: "ReviewQuantity",
     cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.ApplicationQuantity}
-        onUpdate:modelValue={(val: string) => {
-          row.ApplicationQuantity = val;
+      <ElInputNumber
+        modelValue={row.ReviewQuantity}
+        onUpdate:modelValue={(val: number | undefined) => {
+          row.ReviewQuantity = val;
         }}
         placeholder="数量"
-        clearable
+        step={0.01}
+        precision={2}
+        controls-position="right"
         size="small"
       />
     )

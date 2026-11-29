@@ -182,18 +182,11 @@ const subTableColumns: TableColumnList = [
   },
   {
     label: "本期上报",
-    prop: "ApplicationQuantity",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.ApplicationQuantity}
-        onUpdate:modelValue={(val: string) => {
-          row.ApplicationQuantity = val;
-        }}
-        placeholder="数量"
-        clearable
-        size="small"
-      />
-    )
+    prop: "ApplicationQuantity"
+  },
+  {
+    label: "本期审核",
+    prop: "ReviewQuantity"
   },
   {
     label: "含本期累计完成",

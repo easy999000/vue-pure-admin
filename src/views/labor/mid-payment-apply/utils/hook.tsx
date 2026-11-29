@@ -60,7 +60,7 @@ export function useHook() {
     },
     {
       label: "已付款",
-      prop: "PayAmount"
+      prop: "PaidAmount"
     },
     {
       label: "创建时间",
