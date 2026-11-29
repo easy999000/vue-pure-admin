@@ -6,7 +6,7 @@ import {
   type LaborInfoParam,
   type EnquiryGroupPageParam,
   type GetLaborGetLaborInfoPageApiParams,
-  type LaborPayParam
+  type LaboraPayInfo
 } from "@/api";
 import editForm from "../form.vue";
 import { addDialog } from "@/components/ReDialog";
@@ -145,7 +145,7 @@ export function useHook() {
       closeOnClickModal: false,
       contentRenderer: () => h(editForm, { ref: formRef, formInline: null }),
       beforeSure: (done, { options }) => {
-        const curData = options.props.formInline as LaborPayParam;
+        const curData = options.props.formInline as LaboraPayInfo;
         function chores(res2: any) {
           if (res2.Code !== 0) {
             message(`操作失败，${res2.Message}`, { type: "error" });

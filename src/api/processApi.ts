@@ -890,7 +890,7 @@ export interface LaborInfoParam {
 
 export interface LaboraPayInfo {
   /** @format int32 */
-  Id?: number;
+  ID?: number;
   /** @format int32 */
   AccountID?: number;
   /** @format date-time */
@@ -963,7 +963,7 @@ export interface LaboraPayInfoResult {
 
 export interface LaboraPayItem {
   /** @format int32 */
-  Id?: number;
+  ID?: number;
   /** @format int32 */
   AccountID?: number;
   /** @format double */

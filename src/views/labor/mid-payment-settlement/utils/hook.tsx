@@ -179,7 +179,7 @@ export function useHook() {
             } catch {
               return;
             }
-            const param: ProcureParam = { ID: row?.Id };
+            const param: ProcureParam = { ID: row?.ID };
             try {
               ////UpdateLaborPaySettlement
               const res =

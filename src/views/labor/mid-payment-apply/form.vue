@@ -32,19 +32,23 @@ const newFormInline = ref(props.formInline);
 const loading = ref(true);
 
 const loadData = async () => {
-  console.log("newFormInline?.value ", newFormInline?.value);
-  if (newFormInline?.value?.Id) {
+  console.log("newFormInline?.value", newFormInline?.value);
+  if (newFormInline?.value?.ID) {
     loading.value = true;
     try {
       // 假设 getTableData 是你的 API 请求函数 GetLaborFullByID
       const res = await api.api.get_Labor_GetLaborFullByID({
-        ID: Number(newFormInline?.value?.Id)
+        ID: Number(newFormInline?.value?.ID)
       });
+      console.log("res.Data:", res.Data);
       Object.assign(newFormInline.value, res.Data);
+      newFormInline.value.LaboraId = res.Data.ID;
+      newFormInline.value.ID = null;
       newFormInline.value.Items.forEach(item => {
-        item.LaboraItemId = item.Id;
-        console.log("item.LaboraInfoId", item);
+        item.LaboraItemId = item.ID;
+        item.ID = null;
       });
+      console.log("newFormInline?.value 22", newFormInline?.value);
     } catch (error) {
       console.error("数据加载失败:", error);
     } finally {
