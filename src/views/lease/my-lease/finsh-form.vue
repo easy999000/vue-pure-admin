@@ -376,35 +376,17 @@ const subTableColumns: TableColumnList = [
   {
     label: "合计",
     prop: "TotalAmount",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.TotalAmount}
-        onUpdate:modelValue={(val: string) => {
-          row.TotalAmount = val;
-        }}
-        placeholder="数量"
-        clearable
-        size="small"
-      />
-    )
+    cellRenderer: ({ row }) => <span>{calcTotal(row)}</span>
   },
   {
     label: "备注",
-    prop: "Notes",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.Notes}
-        onUpdate:modelValue={(val: string) => {
-          row.Notes = val;
-        }}
-        placeholder="备注"
-        clearable
-        size="small"
-      />
-    )
+    prop: "Notes"
   }
 ];
 
+function calcTotal(row: any): number {
+  return Number(row?.Quantity || 0) * Number(row?.UnitPrice || 0);
+}
 function getRef() {
   // console.log({ title: "getRef", newFormInline });
   return ruleFormRef.value;

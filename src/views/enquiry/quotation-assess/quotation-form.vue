@@ -79,7 +79,8 @@ const tabColumns: TableColumnList = [
   },
   {
     label: "合计",
-    prop: "TotalAmount"
+    prop: "TotalAmount",
+    cellRenderer: ({ row }) => <span>{calcTotal(row)}</span>
   },
   {
     label: "报价人",
@@ -101,6 +102,9 @@ const tabColumns: TableColumnList = [
     )
   }
 ];
+function calcTotal(row: any): number {
+  return Number(row?.Quantity || 0) * Number(row?.UnitPrice || 0);
+}
 </script>
 
 <style lang="scss" scoped>

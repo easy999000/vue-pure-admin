@@ -329,7 +329,8 @@ const subTableColumns: TableColumnList = [
   },
   {
     label: "合计",
-    prop: "TotalAmount"
+    prop: "TotalAmount",
+    cellRenderer: ({ row }) => <span>{calcTotal(row)}</span>
   },
   {
     label: "备注",
@@ -337,6 +338,9 @@ const subTableColumns: TableColumnList = [
   }
 ];
 
+function calcTotal(row: any): number {
+  return Number(row?.Quantity || 0) * Number(row?.UnitPrice || 0);
+}
 function getRef() {
   // console.log({ title: "getRef", newFormInline });
   return ruleFormRef.value;
