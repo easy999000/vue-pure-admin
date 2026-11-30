@@ -1,7 +1,7 @@
 <script setup lang="tsx">
 import { ref, h } from "vue";
 import { FormProps } from "./utils/types";
-import { ElInput } from "element-plus";
+import { ElInput, ElInputNumber, ElMessage } from "element-plus";
 import {
   type PlusColumn,
   type FieldValues,
@@ -159,13 +159,15 @@ const subTableColumns: TableColumnList = [
     label: "数量",
     prop: "Quantity",
     cellRenderer: ({ row, column }) => (
-      <ElInput
+      <ElInputNumber
         modelValue={row.Quantity}
-        onUpdate:modelValue={(val: string) => {
+        onUpdate:modelValue={(val: number | undefined) => {
           row.Quantity = val;
         }}
         placeholder="数量"
-        clearable
+        step={0.01}
+        precision={2}
+        controls-position="right"
         size="small"
       />
     )
