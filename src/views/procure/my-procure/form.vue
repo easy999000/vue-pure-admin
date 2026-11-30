@@ -398,18 +398,7 @@ const subTableColumns: TableColumnList = [
   },
   {
     label: "合计",
-    prop: "TypeStr",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.TotalAmount}
-        onUpdate:modelValue={(val: string) => {
-          row.TotalAmount = val;
-        }}
-        placeholder="数量"
-        clearable
-        size="small"
-      />
-    )
+    prop: "TotalAmount"
   },
   {
     label: "备注",
