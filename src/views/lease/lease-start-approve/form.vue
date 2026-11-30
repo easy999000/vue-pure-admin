@@ -279,15 +279,7 @@ const columns: PlusColumn[] = [
     // valueType 只需占位，实际渲染由 renderField 接管
     renderField: (value, onChange, row) => {
       const items = (value as any[]) || [];
-      return (
-        <ItemList
-          title=""
-          data={items}
-          columns={subTableColumns}
-          //onSelection-change={rows => console.log("子表格选中行：", rows)}
-          onAdd-row={handleAddRow}
-        />
-      );
+      return <ItemList title="" data={items} columns={subTableColumns} />;
     }
   }
 ];
@@ -297,33 +289,6 @@ function onDel(row: any, index: number) {
 }
 
 const subTableColumns: TableColumnList = [
-  {
-    label: "操作",
-    width: 210,
-    slot: "operation",
-    cellRenderer: ({ row, column, $index }) => (
-      <div>
-        <el-button
-          class="reset-margin"
-          link
-          type="primary"
-          icon={useRenderIcon(Delete)}
-          onClick={() => ShowJobChoose(row, $index)}
-        >
-          关联任务
-        </el-button>
-        <el-button
-          class="reset-margin"
-          link
-          type="primary"
-          icon={useRenderIcon(Delete)}
-          onClick={() => onDel(row, $index)}
-        >
-          删除
-        </el-button>
-      </div>
-    )
-  },
   {
     label: "任务编码",
     prop: "JobCode"
@@ -358,48 +323,11 @@ const subTableColumns: TableColumnList = [
   },
   {
     label: "单价",
-    prop: "UnitPrice",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.UnitPrice}
-        onUpdate:modelValue={(val: string) => {
-          row.UnitPrice = val;
-        }}
-        placeholder="数量"
-        clearable
-        size="small"
-      />
-    )
+    prop: "UnitPrice"
   },
   {
     label: "申请工程量",
-    prop: "Quantity",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.Quantity}
-        onUpdate:modelValue={(val: string) => {
-          row.Quantity = val;
-        }}
-        placeholder="数量"
-        clearable
-        size="small"
-      />
-    )
-  },
-  {
-    label: "实际工程量",
-    prop: "CompletionQuantity",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.CompletionQuantity}
-        onUpdate:modelValue={(val: string) => {
-          row.CompletionQuantity = val;
-        }}
-        placeholder="数量"
-        clearable
-        size="small"
-      />
-    )
+    prop: "Quantity"
   },
   {
     label: "合计",
@@ -408,18 +336,7 @@ const subTableColumns: TableColumnList = [
   },
   {
     label: "备注",
-    prop: "Notes",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.Notes}
-        onUpdate:modelValue={(val: string) => {
-          row.Notes = val;
-        }}
-        placeholder="备注"
-        clearable
-        size="small"
-      />
-    )
+    prop: "Notes"
   }
 ];
 

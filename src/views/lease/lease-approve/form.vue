@@ -334,10 +334,6 @@ const subTableColumns: TableColumnList = [
     prop: "Quantity"
   },
   {
-    label: "实际工程量",
-    prop: "CompletionQuantity"
-  },
-  {
     label: "合计",
     prop: "TotalAmount",
     cellRenderer: ({ row }) => <span>{calcTotal(row)}</span>

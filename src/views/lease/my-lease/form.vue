@@ -360,18 +360,7 @@ const subTableColumns: TableColumnList = [
   },
   {
     label: "实际工程量",
-    prop: "CompletionQuantity",
-    cellRenderer: ({ row, column, $index }) => (
-      <ElInput
-        modelValue={row.CompletionQuantity}
-        onUpdate:modelValue={(val: string) => {
-          row.CompletionQuantity = val;
-        }}
-        placeholder="数量"
-        clearable
-        size="small"
-      />
-    )
+    prop: "CompletionQuantity"
   },
   {
     label: "合计",
