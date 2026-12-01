@@ -190,6 +190,7 @@ export interface ApprovalRecords {
   ApprovalTime?: string;
   /** @format int32 */
   FlowType?: number;
+  ApprovalNotes?: string | null;
   StatusName?: string | null;
 }
 
@@ -220,6 +221,7 @@ export interface ContractInfoParam {
   RoleNames?: string[] | null;
   /** @format int32 */
   AccountID?: number | null;
+  ApprovalNotes?: string | null;
 }
 
 export interface Contractinfo {
@@ -405,6 +407,7 @@ export interface CreditPayInfoParam {
   Status?: number | null;
   StatusList?: number[] | null;
   Title?: string | null;
+  ApprovalNotes?: string | null;
 }
 
 export interface Creditorder {
@@ -886,6 +889,7 @@ export interface LaborInfoParam {
   Title?: string | null;
   /** @format int32 */
   WinAccountID?: number | null;
+  ApprovalNotes?: string | null;
 }
 
 export interface LaboraPayInfo {
@@ -925,6 +929,7 @@ export interface LaboraPayInfo {
   TotalReviewAmount?: number;
   /** @format double */
   TotalReviewAmountPercent?: number;
+  ApprovalNotes?: string | null;
 }
 
 export interface LaboraPayInfoPageResult {
@@ -1312,6 +1317,7 @@ export interface LeaseParam {
   /** @format int32 */
   CompletionStatus?: number | null;
   CompletionStatusList?: number[] | null;
+  ApprovalNotes?: string | null;
 }
 
 export interface Leaseinfo {
@@ -1611,6 +1617,7 @@ export interface OfficeParam {
   /** @format int32 */
   Status?: number | null;
   StatusList?: number[] | null;
+  ApprovalNotes?: string | null;
   StatusName?: string | null;
 }
 
@@ -1749,6 +1756,7 @@ export interface OfficialInfoParam {
   RoleNames?: string[] | null;
   /** @format int32 */
   AccountID?: number | null;
+  ApprovalNotes?: string | null;
 }
 
 export interface Officialinfo {
@@ -1935,6 +1943,7 @@ export interface ProcureParam {
   /** @format int32 */
   Status?: number | null;
   StatusList?: number[] | null;
+  ApprovalNotes?: string | null;
   StatusName?: string | null;
 }
 
@@ -2594,8 +2603,9 @@ export interface QuotationAssessUpdateParam {
   ID?: number;
   /** @format int32 */
   AccountID?: number;
+  ApprovalNotes?: string | null;
   roleNames?: string[] | null;
-  items?: Quotationitem[] | null;
+  Items?: Quotationitem[] | null;
 }
 
 export interface QuotationItemDTO {
@@ -3157,6 +3167,7 @@ export interface GetContractGetMyContractInfoPageParams {
   RoleNames?: string[];
   /** @format int32 */
   AccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3255,6 +3266,7 @@ export interface GetContractGetContractInfoApprovePageParams {
   RoleNames?: string[];
   /** @format int32 */
   AccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3277,6 +3289,7 @@ export interface GetContractGetContractInfoEndPageParams {
   RoleNames?: string[];
   /** @format int32 */
   AccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3720,6 +3733,7 @@ export interface GetLaborGetLaborInfoPageApiParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3745,6 +3759,7 @@ export interface GetLaborGetLaborApprovePageApiParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3770,6 +3785,7 @@ export interface GetLaborGetLaborByIdParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3795,6 +3811,7 @@ export interface GetLaborGetLaborFullByIdParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3820,6 +3837,7 @@ export interface GetLaborGetLaborForPayParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3845,6 +3863,7 @@ export interface GetLaborGetWinLaborApiParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3870,6 +3889,7 @@ export interface GetLaborGetLaborChangeApplyPageParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3895,6 +3915,7 @@ export interface GetLaborGetLaborPayApplyApiParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3920,6 +3941,7 @@ export interface GetLaborGetLaborInfoEndPageParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3945,6 +3967,7 @@ export interface GetLaborGetLaborPayApproveParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3970,6 +3993,7 @@ export interface GetLaborGetLaborPayApproveSuccessParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4009,6 +4033,7 @@ export interface GetLaborGetLaborPayEndPageParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4034,6 +4059,7 @@ export interface GetLaborGetLaborChangeFullByIdParams {
   Title?: string;
   /** @format int32 */
   WinAccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4060,6 +4086,7 @@ export interface GetLeaseGetMyLeasePageParams {
   /** @format int32 */
   CompletionStatus?: number;
   CompletionStatusList?: number[];
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4086,6 +4113,7 @@ export interface GetLeaseGetLeasePageFinishParams {
   /** @format int32 */
   CompletionStatus?: number;
   CompletionStatusList?: number[];
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4112,6 +4140,7 @@ export interface GetLeaseGetLeaseApprovePageParams {
   /** @format int32 */
   CompletionStatus?: number;
   CompletionStatusList?: number[];
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4138,6 +4167,7 @@ export interface GetLeaseGetLeaseFullByIdParams {
   /** @format int32 */
   CompletionStatus?: number;
   CompletionStatusList?: number[];
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4164,6 +4194,7 @@ export interface GetLeaseGetLeaseCompletionApproveApiParams {
   /** @format int32 */
   CompletionStatus?: number;
   CompletionStatusList?: number[];
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4280,6 +4311,7 @@ export interface GetOfficeGetOfficeInfoByIdParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4301,6 +4333,7 @@ export interface GetOfficeGetOfficePageParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4322,6 +4355,7 @@ export interface GetOfficeGetOfficeApprovePageApiParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4343,6 +4377,7 @@ export interface GetOfficeGetOfficeApproveEndPageParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4366,6 +4401,7 @@ export interface GetOfficialGetOfficialInfoPageParams {
   RoleNames?: string[];
   /** @format int32 */
   AccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4445,6 +4481,7 @@ export interface GetOfficialGetOfficialInfoApprovePageParams {
   RoleNames?: string[];
   /** @format int32 */
   AccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4467,6 +4504,7 @@ export interface GetOfficialGetOfficialInfoEndPageParams {
   RoleNames?: string[];
   /** @format int32 */
   AccountID?: number;
+  ApprovalNotes?: string;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -4490,6 +4528,7 @@ export interface GetProcureGetProcureMaterialByIdParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4514,6 +4553,7 @@ export interface GetProcureGetProcureMaterialByIdWithPriceParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4538,6 +4578,7 @@ export interface GetProcureGetMyProcureMaterialPageParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4562,6 +4603,7 @@ export interface GetProcureGetProcureMaterialPricePageApiParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4586,6 +4628,7 @@ export interface GetProcureGetProcureMaterialPriceApiParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4610,6 +4653,7 @@ export interface GetProcureGetProcureMaterialApprovePageApiParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;
@@ -4634,6 +4678,7 @@ export interface GetProcureGetProcurePriceEndApiParams {
   /** @format int32 */
   Status?: number;
   StatusList?: number[];
+  ApprovalNotes?: string;
   StatusName?: string;
   /** @format int64 */
   PageCount?: number;

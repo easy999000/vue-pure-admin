@@ -5,7 +5,6 @@ import {
   api,
   type GetEnquiryGetQuotationAssessPageParams,
   type Enquiryinfo,
-  type QuotationAssessDTO,
   type QuotationAssessUpdateParam,
   type EnquiryItemsDTO,
   type Quotationitem
@@ -113,7 +112,7 @@ export function useHook() {
     addDialog({
       title: `${title}${pageName.value}`,
       props: {
-        formInline: {
+        input: {
           ...row,
           higherDeptOptions: []
         }
@@ -123,24 +122,30 @@ export function useHook() {
       fullscreen: deviceDetection(),
       fullscreenIcon: true,
       closeOnClickModal: false,
-      contentRenderer: () => h(editForm, { ref: formRef, formInline: null }),
+      contentRenderer: () =>
+        h(editForm, { ref: formRef, formInline: null, input: null }),
       beforeSure: (done, { options }) => {
         const _FormRef = formRef.value.getRef();
-        const curData = options.props.formInline as QuotationAssessDTO;
+        const curData = options.props.formInline as QuotationAssessUpdateParam;
+        console.log({
+          title: "curData11",
+          formInline: options.props.formInline
+        });
         // const updateParam: QuotationAssessUpdateParam = {
         //   ID: curData.ID
         // };
         function chores() {
-          message(`您${title}了任务名称为${curData.Title}的这条数据`, {
+          message(`审批成功`, {
             type: "success"
           });
           done(); // 关闭弹框
           onSearch(); // 刷新表格数据
         }
+        console.log({ title: "curData", curData });
         const updateParam: QuotationAssessUpdateParam =
           MakeRequestParam(curData);
 
-        console.log({ title: "curData", updateParam, curData });
+        console.log({ title: "curData22", updateParam, curData });
         // 表单规则校验通过
         if (updateParam) {
           api.api
@@ -153,29 +158,31 @@ export function useHook() {
       }
     });
   }
-  function MakeRequestParam(curData: QuotationAssessDTO) {
+  function MakeRequestParam(curData: QuotationAssessUpdateParam) {
     const updateParam: QuotationAssessUpdateParam = {
       ID: curData.ID,
-      items: []
+      ApprovalNotes: curData.ApprovalNotes,
+      Items: []
     };
+
     for (const n of curData.Items) {
       const selectQuotationAssessDTO = MakeSelectQuotationAssessDTO(n);
-      console.log({
-        title: "selectQuotationAssessDTO",
-        selectQuotationAssessDTO
-      });
+      // console.log({
+      //   title: "selectQuotationAssessDTO",
+      //   selectQuotationAssessDTO
+      // });
       if (!selectQuotationAssessDTO) {
-        console.log({
-          title: "selectQuotationAssessDTO3333",
-          selectQuotationAssessDTO
-        });
+        // console.log({
+        //   title: "selectQuotationAssessDTO3333",
+        //   selectQuotationAssessDTO
+        // });
         message(`部分询价没有选择有效的报价结果`, {
           customClass: "el",
           type: "error"
         });
         return undefined;
       } else {
-        updateParam.items.push(selectQuotationAssessDTO);
+        updateParam.Items.push(selectQuotationAssessDTO);
       }
     }
 

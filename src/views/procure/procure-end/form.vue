@@ -108,6 +108,10 @@ const approvalColumns: TableColumnList = [
   {
     label: "审批时间",
     prop: "ApprovalTime"
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes"
   }
 ];
 const columns: PlusColumn[] = [

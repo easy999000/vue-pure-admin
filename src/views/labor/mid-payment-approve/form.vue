@@ -114,6 +114,10 @@ const approvalColumns: TableColumnList = [
   {
     label: "审批时间",
     prop: "ApprovalTime"
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes"
   }
 ];
 const columns: PlusColumn[] = [
@@ -170,6 +174,11 @@ const columns: PlusColumn[] = [
       const items = (value as any[]) || [];
       return <ItemList title="" data={items} columns={subTableColumns} />;
     }
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes",
+    valueType: "textarea"
   }
 ];
 function onDel(row: any, index: number) {

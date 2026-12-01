@@ -16,6 +16,7 @@ const props = withDefaults(defineProps<FormProps>(), {
 
 const ruleFormRef = ref();
 const newFormInline = ref(props.formInline);
+const input = ref(props.input);
 
 const loading = ref(true);
 
@@ -50,6 +51,12 @@ const handleStopQuotation = async (row: any) => {
 };
 
 const loadData = async () => {
+  newFormInline.value = { ...input.value };
+  console.log({
+    title: "loadData",
+    input: input.value,
+    newFormInline: newFormInline.value
+  });
   if (newFormInline?.value?.ID) {
     loading.value = true;
     try {
@@ -129,7 +136,7 @@ const columns: PlusColumn[] = [
     label: "提前截至",
     prop: "Status",
     renderField: (value, onChange, row) => {
-      if (newFormInline.value?.Status !== 0) {
+      if (input.value?.Status !== 0) {
         return null;
       }
       return (
@@ -157,6 +164,11 @@ const columns: PlusColumn[] = [
         />
       );
     }
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes",
+    valueType: "textarea"
   }
 ];
 
@@ -175,7 +187,7 @@ const columns2: TableColumnList = [
     align: "left",
     className: "cell-align-top",
     cellRenderer: data => {
-      var isCheck = newFormInline.value?.ApprovalRecordList?.length > 0;
+      var isCheck = input.value?.ApprovalRecordList?.length > 0;
 
       return <QuotationForm formData={data.row} isCheck={isCheck} />;
     }
@@ -194,6 +206,10 @@ const approvalColumns: TableColumnList = [
   {
     label: "审批时间",
     prop: "ApprovalTime"
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes"
   }
 ];
 
