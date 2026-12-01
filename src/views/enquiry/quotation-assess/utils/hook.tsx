@@ -112,6 +112,10 @@ export function useHook() {
     addDialog({
       title: `${title}${pageName.value}`,
       props: {
+        formInline: {
+          ...row,
+          higherDeptOptions: []
+        },
         input: {
           ...row,
           higherDeptOptions: []
@@ -127,10 +131,7 @@ export function useHook() {
       beforeSure: (done, { options }) => {
         const _FormRef = formRef.value.getRef();
         const curData = options.props.formInline as QuotationAssessUpdateParam;
-        console.log({
-          title: "curData11",
-          formInline: options.props.formInline
-        });
+
         // const updateParam: QuotationAssessUpdateParam = {
         //   ID: curData.ID
         // };
@@ -141,11 +142,9 @@ export function useHook() {
           done(); // 关闭弹框
           onSearch(); // 刷新表格数据
         }
-        console.log({ title: "curData", curData });
         const updateParam: QuotationAssessUpdateParam =
           MakeRequestParam(curData);
 
-        console.log({ title: "curData22", updateParam, curData });
         // 表单规则校验通过
         if (updateParam) {
           api.api

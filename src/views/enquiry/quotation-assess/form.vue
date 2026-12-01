@@ -51,12 +51,8 @@ const handleStopQuotation = async (row: any) => {
 };
 
 const loadData = async () => {
-  newFormInline.value = { ...input.value };
-  console.log({
-    title: "loadData",
-    input: input.value,
-    newFormInline: newFormInline.value
-  });
+  Object.assign(newFormInline.value, input.value);
+
   if (newFormInline?.value?.ID) {
     loading.value = true;
     try {
@@ -154,7 +150,6 @@ const columns: PlusColumn[] = [
     label: "报价",
     prop: "Items",
     renderField: (value, onChange, row) => {
-      console.log("renderField", { value, row });
       return (
         <pure-table
           data={Array.isArray(value) ? value : []}
