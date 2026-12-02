@@ -201,7 +201,11 @@ export function useHook() {
             } catch {
               return;
             }
-            const param: ProcureParam = { ID: row?.ID };
+            const param: ProcureParam = {
+              ID: row?.ID,
+              ApprovalNotes: options?.props?.formInline.ApprovalNotes
+            };
+            console.log("同意审批参数：", param, options?.props);
             try {
               const res =
                 await api.api.post_Procure_ProcureMaterialApproveApi(param);
