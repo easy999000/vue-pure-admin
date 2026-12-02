@@ -315,6 +315,11 @@ const columns: PlusColumn[] = [
       const items = (value as any[]) || [];
       return <ItemList title="" data={items} columns={subTableColumns} />;
     }
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes",
+    valueType: "textarea"
   }
 ];
 function onDel(row: any, index: number) {

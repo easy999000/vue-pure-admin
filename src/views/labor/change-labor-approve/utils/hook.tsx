@@ -8,9 +8,10 @@ import {
   type GetLaborGetLaborInfoPageApiParams
 } from "@/api";
 import editForm from "../form.vue";
-import { addDialog } from "@/components/ReDialog";
+import { addDialog, closeDialog } from "@/components/ReDialog";
 import { message } from "@/utils/message";
 import { deviceDetection } from "@pureadmin/utils";
+import { ElMessageBox } from "element-plus";
 export function useHook() {
   const searchForm: GetLaborGetLaborInfoPageApiParams = reactive({});
   const pagination = reactive<PaginationProps>({
@@ -160,24 +161,99 @@ export function useHook() {
       closeOnClickModal: false,
       contentRenderer: () => h(editForm, { ref: formRef, formInline: null }),
       beforeSure: (done, { options }) => {
-        const curData = options.props.formInline as LaborInfoParam;
-        function chores(res2: any) {
-          if (res2.Code !== 0) {
-            message(`操作失败，${res2.Message}`, { type: "error" });
-            return;
+        // const curData = options.props.formInline as LaborInfoParam;
+        // function chores(res2: any) {
+        //   if (res2.Code !== 0) {
+        //     message(`操作失败，${res2.Message}`, { type: "error" });
+        //     return;
+        //   }
+        //   message(`您${title}了任务名称为${curData.Title}的这条数据`, {
+        //     type: "success"
+        //   });
+        //   done(); // 关闭弹框
+        //   onSearch(); // 刷新表格数据
+        // }
+        // // 表单规则校验通过  ///////LaborChangeApprove
+        // api.api.post_Labor_LaborChangeApprove(toRaw(curData)).then(res => {
+        //   // 实际开发先调用修改接口，再进行下面操作
+        //   chores(res);
+        // });
+      },
+      footerButtons: [
+        {
+          label: "拒绝",
+          type: "danger",
+          plain: true,
+          size: "large",
+          btnClick: async ({ dialog: { options, index } }) => {
+            try {
+              await ElMessageBox.confirm(
+                "确定要拒绝该审批吗？拒绝后将无法恢复。",
+                "拒绝确认",
+                {
+                  confirmButtonText: "确定拒绝",
+                  cancelButtonText: "取消",
+                  confirmButtonClass: "el-button--danger",
+                  type: "warning",
+                  center: true,
+                  distinguishCancelAndClose: true,
+                  closeOnClickModal: false
+                }
+              );
+            } catch {
+              return;
+            }
+            try {
+              const res = await api.api.post_Labor_LaborChangeReject(
+                options.props.formInline
+              );
+              if (res.Code === 0) {
+                message(`您已拒绝该${pageName.value}`, { type: "success" });
+                closeDialog(options, index, { command: "sure" });
+                onSearch();
+              } else {
+                message(`操作失败，${res.Message}`, { type: "error" });
+              }
+            } catch {
+              message(`操作失败`, { type: "error" });
+            }
           }
-          message(`您${title}了任务名称为${curData.Title}的这条数据`, {
-            type: "success"
-          });
-          done(); // 关闭弹框
-          onSearch(); // 刷新表格数据
+        },
+        {
+          label: "同意",
+          type: "success",
+          size: "large",
+          btnClick: async ({ dialog: { options, index } }) => {
+            try {
+              await ElMessageBox.confirm("确定要通过该审批吗？", "同意确认", {
+                confirmButtonText: "确定同意",
+                cancelButtonText: "取消",
+                confirmButtonClass: "el-button--success",
+                type: "success",
+                center: true,
+                distinguishCancelAndClose: true,
+                closeOnClickModal: false
+              });
+            } catch {
+              return;
+            }
+            try {
+              const res = await api.api.post_Labor_LaborChangeApprove(
+                options.props.formInline
+              );
+              if (res.Code === 0) {
+                message(`您已同意该${pageName.value}`, { type: "success" });
+                closeDialog(options, index, { command: "sure" });
+                onSearch();
+              } else {
+                message(`操作失败，${res.Message}`, { type: "error" });
+              }
+            } catch {
+              message(`操作失败`, { type: "error" });
+            }
+          }
         }
-        // 表单规则校验通过  ///////LaborChangeApprove
-        api.api.post_Labor_LaborChangeApprove(toRaw(curData)).then(res => {
-          // 实际开发先调用修改接口，再进行下面操作
-          chores(res);
-        });
-      }
+      ]
     });
   }
   return {

@@ -205,7 +205,9 @@ export function useHook() {
             }
             try {
               ////// post_Labor_LaborInfoApprove
-              const res = await api.api.post_Labor_LaborInfoReject(row);
+              const res = await api.api.post_Labor_LaborInfoReject(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已拒绝该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });
@@ -237,14 +239,9 @@ export function useHook() {
               return;
             }
             try {
-              // // 表单规则校验通过  ///////LaborInfoApprove
-              // api.api.post_Labor_LaborInfoApprove(toRaw(curData)).then(res => {
-              //   // 实际开发先调用修改接口，再进行下面操作
-              //   chores(res);
-              // });
-
-              ///post_Labor_LaborInfoApprove
-              const res = await api.api.post_Labor_LaborInfoApprove(row);
+              const res = await api.api.post_Labor_LaborInfoApprove(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已同意该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });
