@@ -142,6 +142,20 @@ const columns: PlusColumn[] = [
     valueType: "input"
   },
   {
+    label: "审批列表",
+    prop: "ApprovalRecordList",
+    renderField: value => {
+      return (
+        <pure-table
+          data={Array.isArray(value) ? value : []}
+          columns={approvalColumns}
+          stripe
+          border
+        />
+      );
+    }
+  },
+  {
     label: "采购清单",
     prop: "Items",
     // valueType 只需占位，实际渲染由 renderField 接管
@@ -224,6 +238,24 @@ const subTableColumns: TableColumnList = [
   }
 ];
 
+const approvalColumns: TableColumnList = [
+  {
+    label: "审批人",
+    prop: "AccountName"
+  },
+  {
+    label: "审批结果",
+    prop: "StatusName"
+  },
+  {
+    label: "审批时间",
+    prop: "ApprovalTime"
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes"
+  }
+];
 function calcTotal(row: any): number {
   return Number(row?.Quantity || 0) * Number(row?.UnitPrice || 0);
 }

@@ -175,8 +175,9 @@ export function useHook() {
             }
             try {
               //////LeaseCompletionApproveApi
-              const res =
-                await api.api.post_Lease_LeaseCompletionRejectApi(row);
+              const res = await api.api.post_Lease_LeaseCompletionRejectApi(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已拒绝该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });
@@ -209,8 +210,9 @@ export function useHook() {
             }
             try {
               ///LeaseCompletionApproveApi
-              const res =
-                await api.api.post_Lease_LeaseCompletionApproveApi(row);
+              const res = await api.api.post_Lease_LeaseCompletionApproveApi(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已同意该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });

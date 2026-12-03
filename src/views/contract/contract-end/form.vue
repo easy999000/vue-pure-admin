@@ -297,6 +297,20 @@ const columns: PlusColumn[] = [
         </>
       );
     }
+  },
+  {
+    label: "审批列表",
+    prop: "ApprovalRecordList",
+    renderField: value => {
+      return (
+        <pure-table
+          data={Array.isArray(value) ? value : []}
+          columns={approvalColumns}
+          stripe
+          border
+        />
+      );
+    }
   }
 ];
 function onDel(row: any, index: number) {
@@ -416,6 +430,24 @@ const subTableColumns: TableColumnList = [
         size="small"
       />
     )
+  }
+];
+const approvalColumns: TableColumnList = [
+  {
+    label: "审批人",
+    prop: "AccountName"
+  },
+  {
+    label: "审批结果",
+    prop: "StatusName"
+  },
+  {
+    label: "审批时间",
+    prop: "ApprovalTime"
+  },
+  {
+    label: "审批意见",
+    prop: "ApprovalNotes"
   }
 ];
 function calcTotal(row: any): number {

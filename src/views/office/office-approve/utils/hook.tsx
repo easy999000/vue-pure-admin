@@ -165,7 +165,9 @@ export function useHook() {
             }
             try {
               ////// post_Office_OfficeApproveApi
-              const res = await api.api.post_Office_OfficeRejectApi(row);
+              const res = await api.api.post_Office_OfficeRejectApi(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已拒绝该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });
@@ -198,7 +200,9 @@ export function useHook() {
             }
             try {
               ///OfficeApproveApi
-              const res = await api.api.post_Office_OfficeApproveApi(row);
+              const res = await api.api.post_Office_OfficeApproveApi(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已同意该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });

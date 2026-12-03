@@ -127,25 +127,6 @@ const columns: PlusColumn[] = [
     options: ContractTypeList()
   },
   {
-    label: "付款方式",
-    prop: "PayMode",
-    valueType: "select",
-    options: [
-      {
-        label: "付款",
-        value: 0
-      },
-      {
-        label: "报销",
-        value: 1
-      },
-      {
-        label: "挂账",
-        value: 2
-      }
-    ]
-  },
-  {
     label: "签约方",
     prop: "SignedWith",
     valueType: "input"

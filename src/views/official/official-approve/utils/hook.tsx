@@ -174,7 +174,9 @@ export function useHook() {
             }
             try {
               ////// OfficialInfoApprove
-              const res = await api.api.post_Official_OfficialInfoReject(row);
+              const res = await api.api.post_Official_OfficialInfoReject(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已拒绝该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });
@@ -207,7 +209,9 @@ export function useHook() {
             }
             try {
               ///OfficialInfoApprove
-              const res = await api.api.post_Official_OfficialInfoApprove(row);
+              const res = await api.api.post_Official_OfficialInfoApprove(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已同意该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });

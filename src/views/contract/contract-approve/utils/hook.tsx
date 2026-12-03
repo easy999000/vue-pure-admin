@@ -174,7 +174,9 @@ export function useHook() {
             }
             try {
               ////// post_Contract_ContractInfoApprove
-              const res = await api.api.post_Contract_ContractInfoReject(row);
+              const res = await api.api.post_Contract_ContractInfoReject(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已拒绝该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });
@@ -207,7 +209,9 @@ export function useHook() {
             }
             try {
               ///ContractInfoApprove
-              const res = await api.api.post_Contract_ContractInfoApprove(row);
+              const res = await api.api.post_Contract_ContractInfoApprove(
+                options.props.formInline
+              );
               if (res.Code === 0) {
                 message(`您已同意该${pageName.value}`, { type: "success" });
                 closeDialog(options, index, { command: "sure" });
