@@ -20,7 +20,7 @@ const props = withDefaults(
     msgIdExtractor?: (data: any) => number | undefined;
   }>(),
   {
-    interval: 10000,
+    interval: 20000,
     immediate: true
   }
 );
@@ -110,7 +110,6 @@ defineExpose({ data, loading, error, execute, maxMsgId });
     :maxMsgId="maxMsgId"
   />
 </template>
-
 
 <style lang="scss">
 /* RePolling 消息通知 — 放大加粗更醒目 */

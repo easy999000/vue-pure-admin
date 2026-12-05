@@ -8,6 +8,7 @@ import {
   type Laborinfo
 } from "@/api";
 import editForm from "../form.vue";
+import finshForm from "../finsh-form.vue";
 import { addDialog, closeDialog } from "@/components/ReDialog";
 import { message } from "@/utils/message";
 import { deviceDetection } from "@pureadmin/utils";
@@ -156,7 +157,7 @@ export function useHook() {
       }
     });
   }
-  function openFinshDialog(title = "新增", row?: Laborinfo) {
+  function openFinshDialog(title, row?: Laborinfo) {
     addDialog({
       title: `${title}${pageName.value}`,
       props: {
@@ -170,7 +171,7 @@ export function useHook() {
       fullscreen: deviceDetection(),
       fullscreenIcon: true,
       closeOnClickModal: false,
-      contentRenderer: () => h(editForm, { ref: formRef, formInline: null }),
+      contentRenderer: () => h(finshForm, { ref: formRef, formInline: null }),
       footerButtons: [
         {
           label: "取消",

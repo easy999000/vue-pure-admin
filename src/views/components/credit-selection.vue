@@ -32,12 +32,12 @@ const loading = ref(true);
 // 定义 MyTable 组件自身需要的 Props
 interface MyTableProps {
   title?: string; // 表格标题
-  projectId?: number | string; // 项目ID，用于筛选
+  ProjectID?: number; // 项目ID，用于筛选
 }
 
 const props = withDefaults(defineProps<MyTableProps>(), {
   title: "数据表格",
-  projectId: undefined
+  ProjectID: 0
 });
 
 // 组件自身的 Emits
@@ -119,8 +119,7 @@ const loadData = async () => {
   try {
     ////GetCreditOrderPage
     const { Code, Data } = await api.api.get_Credit_GetCreditOrderPage({
-      ProjectID: props.projectId ? Number(props.projectId) : undefined,
-
+      ProjectID: props.ProjectID,
       PageNumber: pagination.currentPage,
       PageSize: pagination.pageSize
     });

@@ -67,6 +67,7 @@ export function useHook() {
   ];
   function openWorkflowSteps(row) {
     const flowType = 5; // 1:劳务 2:采购 3:租赁 4:办公 5:公文
+    console.log("aaaaa", flowType, row?.ProjectID);
     addDialog({
       title: `${pageName.value}审批流程`,
       width: "60%",
@@ -77,7 +78,7 @@ export function useHook() {
       contentRenderer: () =>
         h(WorkflowStepsList, {
           FlowType: flowType,
-          ProjectId: row?.ProjectID
+          ProjectId: 0
         })
     });
   }

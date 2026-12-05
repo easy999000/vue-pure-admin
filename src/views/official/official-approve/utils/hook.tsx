@@ -50,7 +50,7 @@ export function useHook() {
             link
             type="primary"
             icon={useRenderIcon(View)}
-            onClick={() => openWorkflowSteps(row)}
+            onClick={() => openWorkflowSteps()}
           />
         </div>
       )
@@ -73,7 +73,7 @@ export function useHook() {
       slot: "operation"
     }
   ];
-  function openWorkflowSteps(row) {
+  function openWorkflowSteps() {
     const flowType = 7; // 用章审批
 
     addDialog({
@@ -86,7 +86,7 @@ export function useHook() {
       contentRenderer: () =>
         h(WorkflowStepsList, {
           FlowType: flowType,
-          ProjectId: row?.ProjectID
+          ProjectId: 0
         })
     });
   }

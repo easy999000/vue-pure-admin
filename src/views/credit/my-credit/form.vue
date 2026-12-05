@@ -240,6 +240,7 @@ const handleAddRow = () => {
     contentRenderer: ({ options, index }) =>
       h(CreditSelection, {
         title: "物料列表",
+        ProjectID: newFormInline.value.ProjectID,
         onSelect: row => {
           handleCreditSelect(row);
           closeDialog(options, index, { command: "sure" });
