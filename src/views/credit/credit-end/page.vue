@@ -58,6 +58,7 @@ const {
   handleSelectionChange,
   handleDelete,
   pageName,
+  projectOptions,
   loading
 } = useHook();
 
@@ -88,6 +89,23 @@ onMounted(() => {
           clearable
           class="w-45!"
         />
+      </el-form-item>
+
+      <el-form-item label="项目:" prop="ProjectID">
+        <el-select
+          v-model="searchForm.ProjectID"
+          placeholder="项目"
+          clearable
+          filterable
+          class="w-45!"
+        >
+          <el-option
+            v-for="item in projectOptions"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
       </el-form-item>
 
       <el-form-item>

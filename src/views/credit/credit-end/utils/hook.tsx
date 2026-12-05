@@ -29,6 +29,7 @@ export function useHook() {
   const curRow = ref();
   const formRef = ref();
   const pageName = ref("完结付款审核");
+  const projectOptions = ref<{ label: string; value: number }[]>([]);
 
   const columns: TableColumnList = [
     {
@@ -104,8 +105,20 @@ export function useHook() {
     };
   }
   onMounted(async () => {
+    getProjectOptions();
     onSearch();
   });
+  async function getProjectOptions() {
+    const res = await api.api.get_Project_GetAccountProjectList();
+    if (res.Code === 0) {
+      projectOptions.value = (res.Data ?? [])
+        .filter(item => item.ID != null)
+        .map(item => ({
+          label: item.Name ?? "",
+          value: item.ID as number
+        }));
+    }
+  }
   async function onSearch() {
     loading.value = true;
     ///GetCreditPayInfoEndPage
@@ -343,6 +356,7 @@ export function useHook() {
     handleSelectionChange,
     handleDelete,
     pageName,
+    projectOptions,
     loading
   };
 }
