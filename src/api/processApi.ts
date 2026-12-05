@@ -842,6 +842,13 @@ export interface Enquiryquotationaccountrelation {
   GroupName?: string | null;
 }
 
+export interface GetProjectWorkflowListParam {
+  /** @format int32 */
+  FlowType?: number;
+  /** @format int32 */
+  ProjectId?: number;
+}
+
 export interface Int32Result {
   /** @format int32 */
   Code?: number;
@@ -3077,6 +3084,7 @@ export interface WorkflowStep {
   /** @format int32 */
   Sort?: number;
   RoleName?: string | null;
+  RelUserName?: string | null;
 }
 
 export interface GetAccount1GetAccountPageParams {
@@ -8627,6 +8635,26 @@ export class Api<
     ) =>
       this.request<WorkflowConfigResult, any>({
         path: `/api/System/UpdateWorkflowConfig`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags System
+     * @name PostSystemGetWorkflowConfigList
+     * @request POST:/api/System/GetWorkflowConfigList
+     */
+    post_System_GetWorkflowConfigList: (
+      data: GetProjectWorkflowListParam,
+      params: RequestParams = {},
+    ) =>
+      this.request<WorkflowConfigResult, any>({
+        path: `/api/System/GetWorkflowConfigList`,
         method: "POST",
         body: data,
         type: ContentType.Json,
