@@ -11,7 +11,8 @@ import editForm from "../form.vue";
 import {
   addDialog,
   type ButtonProps,
-  closeDialog
+  closeDialog,
+  type DialogOptions
 } from "@/components/ReDialog";
 import { message } from "@/utils/message";
 import { deviceDetection } from "@pureadmin/utils";
