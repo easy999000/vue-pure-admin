@@ -41,10 +41,6 @@ export function useHook() {
       prop: "AccountName"
     },
     {
-      label: "审批角色",
-      prop: "ApprovalRoleName"
-    },
-    {
       label: "合同各类型",
       prop: "TypeName"
     },

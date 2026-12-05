@@ -40,10 +40,6 @@ export function useHook() {
       prop: "StatusName"
     },
     {
-      label: "审批角色",
-      prop: "ApprovalRoleName"
-    },
-    {
       label: "创建时间",
       prop: "CreateTime"
     },

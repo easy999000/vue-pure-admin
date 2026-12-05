@@ -46,10 +46,6 @@ export function useHook() {
       prop: "SettlementStatus"
     },
     {
-      label: "审批角色",
-      prop: "ApprovalRoleName"
-    },
-    {
       label: "申请金额",
       prop: "PayAmount"
     },

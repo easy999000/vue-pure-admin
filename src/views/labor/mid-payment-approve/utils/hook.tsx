@@ -72,6 +72,23 @@ export function useHook() {
       slot: "operation"
     }
   ];
+  function openWorkflowSteps(row) {
+    const flowType = 9; // 期中支付审批
+
+    addDialog({
+      title: `${pageName.value}审批流程`,
+      width: "60%",
+      draggable: true,
+      fullscreen: deviceDetection(),
+      fullscreenIcon: true,
+      hideFooter: true,
+      contentRenderer: () =>
+        h(WorkflowStepsList, {
+          FlowType: flowType,
+          ProjectId: row?.ProjectID
+        })
+    });
+  }
   const resetForm = formEl => {
     if (!formEl) return;
     formEl.resetFields();
@@ -143,24 +160,6 @@ export function useHook() {
 
   function handleSelectionChange(val) {
     console.log("handleSelectionChange", val);
-  }
-
-  function openWorkflowSteps(row) {
-    const flowType = 9; // 期中支付审批
-
-    addDialog({
-      title: `${pageName.value}审批流程`,
-      width: "60%",
-      draggable: true,
-      fullscreen: deviceDetection(),
-      fullscreenIcon: true,
-      hideFooter: true,
-      contentRenderer: () =>
-        h(WorkflowStepsList, {
-          FlowType: flowType,
-          ProjectId: row?.ProjectID
-        })
-    });
   }
 
   function openDialog(title = "新增", row?: LaborInfoParam) {

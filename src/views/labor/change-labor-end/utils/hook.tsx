@@ -38,10 +38,6 @@ export function useHook() {
       prop: "StatusName"
     },
     {
-      label: "当前审批角色",
-      prop: "ApprovalRoleName"
-    },
-    {
       label: "下发状态",
       prop: "AccountStatusName"
     },

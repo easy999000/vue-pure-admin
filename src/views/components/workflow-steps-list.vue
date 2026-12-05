@@ -55,7 +55,6 @@ watch(() => [props.FlowType, props.ProjectId], loadSteps, { immediate: true });
     empty-text="暂无流程步骤"
   >
     <el-table-column type="index" label="序号" width="70" align="center" />
-    <el-table-column prop="Sort" label="步骤" width="90" align="center" />
     <el-table-column
       prop="RoleName"
       label="审批角色"

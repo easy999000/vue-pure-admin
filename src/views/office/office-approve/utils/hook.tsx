@@ -13,6 +13,9 @@ import { addDialog, closeDialog } from "@/components/ReDialog";
 import { message } from "@/utils/message";
 import { deviceDetection } from "@pureadmin/utils";
 import { ElMessageBox } from "element-plus";
+import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import View from "~icons/ep/view";
+import WorkflowStepsList from "@/views/components/workflow-steps-list.vue";
 export function useHook() {
   const searchForm: GetLaborGetLaborInfoPageApiParams = reactive({});
   const pagination = reactive<PaginationProps>({
@@ -38,7 +41,19 @@ export function useHook() {
     },
     {
       label: "审批角色",
-      prop: "ApprovalRoleName"
+      prop: "ApprovalRoleName",
+      cellRenderer: ({ row }) => (
+        <div class="flex items-center">
+          <span>{row.ApprovalRoleName}</span>
+          <el-button
+            class="reset-margin"
+            link
+            type="primary"
+            icon={useRenderIcon(View)}
+            onClick={() => openWorkflowSteps(row)}
+          />
+        </div>
+      )
     },
     {
       label: "创建时间",
@@ -50,6 +65,22 @@ export function useHook() {
       slot: "operation"
     }
   ];
+  function openWorkflowSteps(row) {
+    const flowType = 5; // 1:劳务 2:采购 3:租赁 4:办公 5:公文
+    addDialog({
+      title: `${pageName.value}审批流程`,
+      width: "60%",
+      draggable: true,
+      fullscreen: deviceDetection(),
+      fullscreenIcon: true,
+      hideFooter: true,
+      contentRenderer: () =>
+        h(WorkflowStepsList, {
+          FlowType: flowType,
+          ProjectId: row?.ProjectID
+        })
+    });
+  }
   const resetForm = formEl => {
     if (!formEl) return;
     formEl.resetFields();
