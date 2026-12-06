@@ -3128,6 +3128,8 @@ export interface GetCommonGetSysMsgPageParams {
   AccountID?: number;
   /** @format int64 */
   ID?: number;
+  /** @format int32 */
+  Status?: number;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */
@@ -3143,6 +3145,8 @@ export interface GetCommonGetSysMsgUnreadCountParams {
   AccountID?: number;
   /** @format int64 */
   ID?: number;
+  /** @format int32 */
+  Status?: number;
   /** @format int64 */
   PageCount?: number;
   /** @format int32 */

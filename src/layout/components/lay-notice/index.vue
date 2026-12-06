@@ -1,16 +1,49 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { ref, computed } from "vue";
-import { noticesData } from "./data";
+import { ref, computed, onMounted } from "vue";
+import { useRouter } from "vue-router";
+import { noticesData, type ListItem } from "./data";
 import NoticeList from "./components/NoticeList.vue";
+import { api, type Sysmessage } from "@/api";
 
 import BellIcon from "~icons/lucide/bell";
 import ArrowRightIcon from "~icons/ri/arrow-right-s-line";
 
 const { t } = useI18n();
+const router = useRouter();
 const dropdownRef = ref();
-const notices = ref(noticesData);
-const activeKey = ref(noticesData[0]?.key);
+const notices = ref(
+  noticesData.map(item => ({ ...item, list: [] as ListItem[] }))
+);
+const activeKey = ref(notices.value[0]?.key);
+
+const toNoticeItem = (item: Sysmessage): ListItem => ({
+  avatar: "",
+  title: "系统消息",
+  datetime: item.CreateTime
+    ? item.CreateTime.replace("T", " ").slice(0, 19)
+    : "",
+  type: String(item.Status ?? 0),
+  description: item.Msg ?? ""
+});
+
+const loadNotices = async () => {
+  try {
+    const { Code, Data } = await api.api.get_Common_GetSysMsgPage({
+      PageNumber: 1,
+      PageSize: 20
+    });
+    if (Code === 0 && notices.value.length > 0) {
+      notices.value[0].list = (Data?.Data ?? []).map(toNoticeItem);
+    }
+  } catch (error) {
+    console.error("加载系统消息失败:", error);
+  }
+};
+
+onMounted(() => {
+  loadNotices();
+});
 
 const getLabel = computed(
   () => item =>
@@ -32,6 +65,7 @@ const hasAnyNoticeData = computed(() => {
 
 const onWatchMore = () => {
   dropdownRef.value.handleClose();
+  router.push("/message/index");
 };
 
 const onMarkAsRead = () => {
@@ -86,7 +120,7 @@ const onMarkAsRead = () => {
         >
           <div class="flex-bc m-1">
             <el-button type="primary" size="small" text @click="onWatchMore">
-              {{ t("buttons.pureWatchMore") }}
+              查看更多
               <IconifyIconOffline :icon="ArrowRightIcon" />
             </el-button>
             <el-button type="primary" size="small" text @click="onMarkAsRead">
