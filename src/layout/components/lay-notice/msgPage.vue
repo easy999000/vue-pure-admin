@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { api, type Sysmessage } from "@/api";
+import { ref, reactive, onMounted, watch } from "vue";
+import { api, type Sysmessage, type GetCommonGetSysMsgPageParams } from "@/api";
 import { message } from "@/utils/message";
 
 defineOptions({
@@ -12,6 +12,13 @@ const markLoading = ref(false);
 const tableRef = ref();
 const dataList = ref<Sysmessage[]>([]);
 const selectedRows = ref<Sysmessage[]>([]);
+const searchStatus = ref<number>();
+
+const pagination = reactive({
+  currentPage: 1,
+  pageSize: 10,
+  total: 0
+});
 
 const formatTime = (value?: string) =>
   value ? value.replace("T", " ").slice(0, 19) : "";
@@ -19,12 +26,22 @@ const formatTime = (value?: string) =>
 const loadData = async () => {
   loading.value = true;
   try {
-    const { Code, Data } = await api.api.get_Common_GetSysMsgPage({
-      PageNumber: 1,
-      PageSize: 50
-    });
+    const query: GetCommonGetSysMsgPageParams = {
+      PageNumber: pagination.currentPage,
+      PageSize: pagination.pageSize
+    };
+    if (typeof searchStatus.value === "number") {
+      query.Status = searchStatus.value;
+    }
+
+    const { Code, Data } = await api.api.get_Common_GetSysMsgPage(query);
     if (Code === 0) {
       dataList.value = Data?.Data ?? [];
+      pagination.total = Data?.Count ?? 0;
+      pagination.currentPage = Data?.PageNumber ?? pagination.currentPage;
+      pagination.pageSize = Data?.PageSize ?? pagination.pageSize;
+      selectedRows.value = [];
+      tableRef.value?.clearSelection();
     }
   } catch (error) {
     console.error("加载系统消息失败:", error);
@@ -56,7 +73,9 @@ const handleMarkAsRead = async () => {
       selectedRows.value = [];
       await loadData();
     } else {
-      message(`标记已读失败，${res.Message ?? "请稍后重试"}`, { type: "error" });
+      message(`标记已读失败，${res.Message ?? "请稍后重试"}`, {
+        type: "error"
+      });
     }
   } catch (error) {
     console.error("标记已读失败:", error);
@@ -64,6 +83,24 @@ const handleMarkAsRead = async () => {
     markLoading.value = false;
   }
 };
+
+const handleSearch = () => {
+  pagination.currentPage = 1;
+  loadData();
+};
+
+const handleSizeChange = () => {
+  pagination.currentPage = 1;
+  loadData();
+};
+
+const handleCurrentChange = () => {
+  loadData();
+};
+
+watch(searchStatus, () => {
+  handleSearch();
+});
 
 onMounted(() => {
   loadData();
@@ -76,7 +113,16 @@ onMounted(() => {
       <template #header>
         <div class="flex-bc">
           <span class="text-base font-medium">消息中心</span>
-          <div>
+          <div class="flex items-center">
+            <el-select
+              v-model="searchStatus"
+              placeholder="状态"
+              clearable
+              class="w-36! mr-3"
+            >
+              <el-option label="未读" :value="0" />
+              <el-option label="已读" :value="1" />
+            </el-select>
             <el-button
               type="primary"
               size="small"
@@ -100,7 +146,7 @@ onMounted(() => {
         row-key="ID"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column type="selection" width="55" reserve-selection />
+        <el-table-column type="selection" width="55" />
         <el-table-column prop="ID" label="ID" width="80" />
         <el-table-column
           prop="Msg"
@@ -115,6 +161,19 @@ onMounted(() => {
           </template>
         </el-table-column>
       </el-table>
+
+      <div class="mt-4 flex justify-end">
+        <el-pagination
+          v-model:current-page="pagination.currentPage"
+          v-model:page-size="pagination.pageSize"
+          :total="pagination.total"
+          :page-sizes="[10, 20, 50, 100]"
+          layout="total, sizes, prev, pager, next, jumper"
+          background
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+        />
+      </div>
     </el-card>
   </div>
 </template>

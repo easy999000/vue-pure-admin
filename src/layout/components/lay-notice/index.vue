@@ -123,9 +123,6 @@ const onMarkAsRead = () => {
               查看更多
               <IconifyIconOffline :icon="ArrowRightIcon" />
             </el-button>
-            <el-button type="primary" size="small" text @click="onMarkAsRead">
-              {{ t("buttons.pureMarkAsRead") }}
-            </el-button>
           </div>
         </div>
       </el-dropdown-menu>
