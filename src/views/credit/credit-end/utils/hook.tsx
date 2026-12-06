@@ -50,6 +50,10 @@ export function useHook() {
       prop: "StatusName"
     },
     {
+      label: "付款状态",
+      prop: "IsPaidName"
+    },
+    {
       label: "供应商名称",
       prop: "PartBName"
     },

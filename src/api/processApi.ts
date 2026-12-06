@@ -509,8 +509,14 @@ export interface Creditpayinfo {
   Title?: string | null;
   /** @format double */
   TotalAmount?: number;
+  /**
+   * 是否付款0未付,1已付
+   * @format int32
+   */
+  IsPaid?: number;
   Items?: Creditpayitem[] | null;
   StatusName?: string | null;
+  IsPaidName?: string | null;
   ProjectName?: string | null;
   AccountName?: string | null;
   /** @format double */
@@ -2943,6 +2949,12 @@ export interface UpdateApiInfoDTO {
   Type?: number;
 }
 
+export interface UpdateCreditPayPaidParam {
+  /** @format int32 */
+  ID?: number;
+  ProjectIDList?: number[] | null;
+}
+
 export interface UpdateEnquiryGroupDTO {
   /** @format int32 */
   ID?: number | null;
@@ -3450,8 +3462,14 @@ export interface GetCreditGetCreditPayInfoFullParams {
   Title?: string;
   /** @format double */
   TotalAmount?: number;
+  /**
+   * 是否付款0未付,1已付
+   * @format int32
+   */
+  IsPaid?: number;
   Items?: Creditpayitem[];
   StatusName?: string;
+  IsPaidName?: string;
   ProjectName?: string;
   AccountName?: string;
   /** @format double */
@@ -5836,6 +5854,26 @@ export class Api<
         path: `/api/Credit/GetCreditPayInfoEndPage`,
         method: "GET",
         query: query,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Credit
+     * @name PostCreditUpdateCreditPayPaid
+     * @request POST:/api/Credit/UpdateCreditPayPaid
+     */
+    post_Credit_UpdateCreditPayPaid: (
+      data: UpdateCreditPayPaidParam,
+      params: RequestParams = {},
+    ) =>
+      this.request<Result, any>({
+        path: `/api/Credit/UpdateCreditPayPaid`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),
