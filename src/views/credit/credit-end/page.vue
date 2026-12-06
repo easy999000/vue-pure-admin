@@ -57,6 +57,7 @@ const {
   handleCurrentChange,
   handleSelectionChange,
   handleDelete,
+  handlePaid,
   pageName,
   projectOptions,
   loading
@@ -160,6 +161,16 @@ onMounted(() => {
             @page-current-change="handleCurrentChange"
           >
             <template #operation="{ row }">
+              <el-button
+                v-if="row.IsPaid === 0"
+                class="reset-margin"
+                link
+                type="success"
+                :size="size"
+                @click="handlePaid(row)"
+              >
+                完成付款
+              </el-button>
               <el-button
                 class="reset-margin"
                 link

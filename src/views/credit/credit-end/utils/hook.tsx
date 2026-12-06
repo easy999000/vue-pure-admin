@@ -16,7 +16,7 @@ import {
 } from "@/components/ReDialog";
 import { message } from "@/utils/message";
 import { deviceDetection } from "@pureadmin/utils";
-import {} from "element-plus";
+import { ElMessageBox } from "element-plus";
 export function useHook() {
   const searchForm: GetLaborGetLaborInfoPageApiParams = reactive({});
   const pagination = reactive<PaginationProps>({
@@ -71,7 +71,7 @@ export function useHook() {
     },
     {
       label: "操作",
-      width: 210,
+      width: 240,
       slot: "operation"
     }
   ];
@@ -85,6 +85,39 @@ export function useHook() {
       onSearch();
     });
     /// message(`您删除了角色名称为${row.name}的这条数据`, { type: "success" });
+  }
+  async function handlePaid(row) {
+    try {
+      await ElMessageBox.confirm("确定要完成付款吗？", "完成付款确认", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+        center: true,
+        distinguishCancelAndClose: true,
+        closeOnClickModal: false
+      });
+    } catch {
+      return;
+    }
+
+    loading.value = true;
+    try {
+      const res = await api.api.post_Credit_UpdateCreditPayPaid({
+        ID: row.ID
+      });
+      if (res.Code === 0) {
+        message("完成付款成功", { type: "success" });
+        await onSearch();
+      } else {
+        message(`完成付款失败，${res.Message ?? "请稍后重试"}`, {
+          type: "error"
+        });
+        loading.value = false;
+      }
+    } catch (error) {
+      console.error("完成付款失败:", error);
+      loading.value = false;
+    }
   }
   async function onDel(row?: EnquiryGroupPageParam) {
     loading.value = true;
@@ -360,6 +393,7 @@ export function useHook() {
     handleCurrentChange,
     handleSelectionChange,
     handleDelete,
+    handlePaid,
     pageName,
     projectOptions,
     loading
