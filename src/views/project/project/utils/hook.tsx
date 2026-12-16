@@ -5,6 +5,7 @@ import { api, type Projectinfo, type ProjectItemPageParam } from "@/api";
 import type { FormItemProps, relAccountProps } from "../utils/types";
 import editForm from "../form.vue";
 import relAccountForm from "../rel-account.vue";
+import projectStatistics from "../statistics.vue";
 import { addDialog } from "@/components/ReDialog";
 import { message } from "@/utils/message";
 import { deviceDetection } from "@pureadmin/utils";
@@ -51,7 +52,7 @@ export function useHook() {
     },
     {
       label: "操作",
-      width: 210,
+      width: 260,
       slot: "operation"
     }
   ];
@@ -164,6 +165,27 @@ export function useHook() {
       }
     });
   }
+  function openProjectStatistics(row?: Projectinfo) {
+    if (!row?.ID) {
+      message("项目信息不完整，无法查看项目统计", { type: "warning" });
+      return;
+    }
+
+    addDialog({
+      title: `项目统计${row.Name ? ` - ${row.Name}` : ""}`,
+      width: "90%",
+      draggable: true,
+      fullscreen: deviceDetection(),
+      fullscreenIcon: true,
+      closeOnClickModal: false,
+      hideFooter: true,
+      contentRenderer: () =>
+        h(projectStatistics, {
+          projectId: row.ID,
+          projectName: row.Name
+        })
+    });
+  }
   function openDialog(title = "新增", row?: FormItemProps) {
     addDialog({
       title: `${title}项目`,
@@ -221,6 +243,7 @@ export function useHook() {
     handleSelectionChange,
     handleDelete,
     openRelAccount,
+    openProjectStatistics,
     loading
   };
 }

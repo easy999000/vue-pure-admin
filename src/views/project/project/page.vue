@@ -58,6 +58,7 @@ const {
   handleSelectionChange,
   handleDelete,
   openRelAccount,
+  openProjectStatistics,
   loading
 } = useHook();
 
@@ -150,6 +151,15 @@ onMounted(() => {
             @page-current-change="handleCurrentChange"
           >
             <template #operation="{ row }">
+              <el-button
+                class="reset-margin"
+                link
+                type="primary"
+                :size="size"
+                @click="openProjectStatistics(row)"
+              >
+                项目统计
+              </el-button>
               <el-button
                 class="reset-margin"
                 link
