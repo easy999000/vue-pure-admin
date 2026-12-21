@@ -23,8 +23,8 @@ const columnLabels: Record<StatisticField, string> = {
   MaterialID: "材料 ID",
   RowType: "行类型",
   SerialNumber: "序号",
-  Code: "编码",
-  Name: "名称",
+  Code: "任务编码",
+  Name: "任务名称",
   Describe: "描述",
   Notes: "备注",
   PreQuantity: "预算数量",
@@ -77,6 +77,13 @@ const statistics = ref<ProjectItemStatistics[]>([]);
 const loading = ref(false);
 const loadFailed = ref(false);
 
+const hiddenFields = new Set<StatisticField>([
+  "ID",
+  "SerialNumber",
+  "ProjectID",
+  "MaterialID"
+]);
+
 const columns = computed<StatisticColumn[]>(() => {
   const responseFields = new Set<StatisticField>();
 
@@ -87,7 +94,7 @@ const columns = computed<StatisticColumn[]>(() => {
   });
 
   return (Object.keys(columnLabels) as StatisticField[])
-    .filter(field => responseFields.has(field))
+    .filter(field => responseFields.has(field) && !hiddenFields.has(field))
     .map(field => ({
       prop: field,
       label: columnLabels[field],
@@ -143,13 +150,6 @@ watch(() => props.projectId, loadStatistics, { immediate: true });
         color: 'var(--el-text-color-primary)'
       }"
     >
-      <el-table-column
-        v-if="statistics.length"
-        type="index"
-        label="序号"
-        width="64"
-        fixed="left"
-      />
       <el-table-column
         v-for="column in columns"
         :key="column.prop"
