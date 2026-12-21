@@ -13,6 +13,12 @@ interface StatisticColumn {
   prop: StatisticField;
   label: string;
   minWidth: number;
+  fixed?: "left";
+}
+
+interface StatisticsTreeRow extends ProjectItemStatistics {
+  _rowKey: string;
+  children: StatisticsTreeRow[];
 }
 
 const props = defineProps<Props>();
@@ -84,6 +90,29 @@ const hiddenFields = new Set<StatisticField>([
   "MaterialID"
 ]);
 
+const treeData = computed<StatisticsTreeRow[]>(() => {
+  const rows: StatisticsTreeRow[] = [];
+  let currentTask: StatisticsTreeRow | null = null;
+
+  statistics.value.forEach((item, index) => {
+    const row: StatisticsTreeRow = {
+      ...item,
+      _rowKey: `${item.ID ?? "row"}-${index}`,
+      children: []
+    };
+
+    if (item.RowType === "材料" && currentTask) {
+      currentTask.children.push(row);
+      return;
+    }
+
+    rows.push(row);
+    currentTask = item.RowType === "任务" ? row : null;
+  });
+
+  return rows;
+});
+
 const columns = computed<StatisticColumn[]>(() => {
   const responseFields = new Set<StatisticField>();
 
@@ -95,10 +124,11 @@ const columns = computed<StatisticColumn[]>(() => {
 
   return (Object.keys(columnLabels) as StatisticField[])
     .filter(field => responseFields.has(field) && !hiddenFields.has(field))
-    .map(field => ({
+    .map((field, index) => ({
       prop: field,
       label: columnLabels[field],
-      minWidth: Math.max(columnLabels[field].length * 18 + 32, 110)
+      minWidth: Math.max(columnLabels[field].length * 18 + 32, 110),
+      fixed: index === 0 ? "left" : undefined
     }));
 });
 
@@ -108,6 +138,18 @@ function formatCellValue(value: unknown) {
   }
 
   return String(value);
+}
+
+function getRowClassName({ row }: { row: StatisticsTreeRow }) {
+  if (row.RowType === "任务") {
+    return "statistics-row--task";
+  }
+
+  if (row.RowType === "材料") {
+    return "statistics-row--material";
+  }
+
+  return "";
 }
 
 async function loadStatistics() {
@@ -141,9 +183,13 @@ watch(() => props.projectId, loadStatistics, { immediate: true });
 
     <el-table
       v-loading="loading"
-      :data="statistics"
+      :data="treeData"
       border
       stripe
+      row-key="_rowKey"
+      default-expand-all
+      :tree-props="{ children: 'children' }"
+      :row-class-name="getRowClassName"
       max-height="65vh"
       :header-cell-style="{
         background: 'var(--el-fill-color-light)',
@@ -156,10 +202,25 @@ watch(() => props.projectId, loadStatistics, { immediate: true });
         :prop="column.prop"
         :label="column.label"
         :min-width="column.minWidth"
+        :fixed="column.fixed"
         show-overflow-tooltip
       >
         <template #default="{ row }">
-          {{ formatCellValue(row[column.prop]) }}
+          <el-tag
+            v-if="column.prop === 'RowType'"
+            :type="
+              row.RowType === '任务'
+                ? 'primary'
+                : row.RowType === '材料'
+                  ? 'success'
+                  : 'info'
+            "
+            effect="plain"
+            size="small"
+          >
+            {{ formatCellValue(row[column.prop]) }}
+          </el-tag>
+          <span v-else>{{ formatCellValue(row[column.prop]) }}</span>
         </template>
       </el-table-column>
 
@@ -191,5 +252,14 @@ watch(() => props.projectId, loadStatistics, { immediate: true });
   margin-bottom: 12px;
   color: var(--el-text-color-regular);
   font-size: 14px;
+}
+
+:deep(.el-table__row.statistics-row--task > td) {
+  background-color: var(--el-fill-color-light);
+  font-weight: 600;
+}
+
+:deep(.el-table__row.statistics-row--material > td) {
+  background-color: var(--el-bg-color);
 }
 </style>
