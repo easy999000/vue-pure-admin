@@ -296,13 +296,17 @@ const handleAddRow = () => {
     fullscreenIcon: true,
     closeOnClickModal: false,
     hideFooter: true,
-    contentRenderer: ({ options, index }) =>
+    contentRenderer: () =>
       h(MaterialSelection, {
         title: "物料列表",
         projectId: newFormInline.value.ProjectID,
         onSelect: row => {
           handleMaterialSelect(row);
-          closeDialog(options, index, { command: "sure" });
+          ElMessage({
+            message: "添加成功,请继续选择",
+            type: "success",
+            duration: 4000
+          });
         }
       })
   });
